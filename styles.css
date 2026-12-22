@@ -41,10 +41,10 @@ p { margin-bottom: 1rem; }
 .button { display: inline-flex; gap: 15px; align-items: center; justify-content: center; border: 1px solid currentColor; border-radius: 6px; padding: 11px 16px; font-weight: 650; font-size: .88rem; transition: background .18s, border-color .18s, color .18s; }
 .nav-github { font-size: .8rem; padding: 8px 13px; border-color: #52636a; }
 .hero { color: #eef5f3; background: var(--hero); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); align-items: center; gap: 72px; padding-block: clamp(45px, 8vw, 105px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); align-items: center; gap: 72px; padding-block: clamp(45px, 6vw, 80px); }
 .eyebrow { font-size: .7rem; font-family: "SFMono-Regular", "Menlo", Consolas, monospace; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; color: var(--green); margin-bottom: 17px; }
 .hero .eyebrow { color: var(--mint); }
-.hero h1 { font-size: clamp(3.6rem, 8.2vw, 7rem); line-height: 1; margin: 18px 0; letter-spacing: -.065em; font-weight: 660; }
+.hero h1 { font-size: clamp(3.6rem, 6.2vw, 5.1rem); line-height: 1; margin: 18px 0; letter-spacing: -.065em; font-weight: 660; }
 .name-dot { color: var(--mint); }
 .hero h2 { color: #dbece7; letter-spacing: -.045em; font-size: clamp(1.4rem, 2.5vw, 2rem); margin-bottom: 19px; font-weight: 550; }
 .intro { color: #b7c7cb; max-width: 534px; font-size: 1rem; }
