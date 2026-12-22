@@ -16,7 +16,7 @@ Publish the contents of this repository through GitHub Pages at the root of the 
 
 ## Evidence and data
 
-- Nine merged upstream PRs across five parent repositories, confirmed via the GitHub issue search API on December 21, 2026. All nine PRs are linked individually in the portfolio.
+- Twelve merged upstream PRs across six parent repositories, confirmed via the GitHub issue search API on December 22, 2026. All twelve PRs are linked individually in the portfolio.
 - Codeforces metrics use the public `user.info`, `user.status` and `user.rating` endpoints for `Rabari_9999`. The data snapshot is committed at [assets/codeforces.json](assets/codeforces.json). Unique accepted public problems are deduplicated by contest ID, index and name. Accepted-submission streaks use UTC day boundaries. The public API may omit private activity.
 - Kaggle Notebooks Expert and notebook medals were corroborated against [the public Kaggle profile](https://www.kaggle.com/rabari9999).
 - Education and project selection are drawn from the latest resume; source repository documentation supplies implementation details. No grades or private contact information are published.
