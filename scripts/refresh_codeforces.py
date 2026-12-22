@@ -2,7 +2,7 @@
 """Generate a small, public Codeforces snapshot for the portfolio.
 
 Pass --input-dir to reproduce from downloaded API responses instead of using
-the network. Public accepted submissions are grouped by UTC calendar date.
+the network. Preserve separate calendars for India time and UTC.
 """
 import argparse
 import collections
@@ -10,6 +10,7 @@ import datetime as dt
 import json
 from pathlib import Path
 from urllib.request import urlopen
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 HANDLE = "Rabari_9999"
@@ -31,24 +32,38 @@ def read(name, method):
 def date(timestamp):
     return dt.datetime.fromtimestamp(timestamp, dt.UTC).date()
 
+def activity(entries, time_zone):
+    counts = collections.Counter(
+        dt.datetime.fromtimestamp(entry["creationTimeSeconds"], time_zone).date()
+        for entry in entries
+    )
+    best_length = length = 0
+    previous = start = best_start = best_end = None
+    for day in sorted(counts):
+        if previous is not None and (day - previous).days == 1:
+            length += 1
+        else:
+            start, length = day, 1
+        if length > best_length:
+            best_length, best_start, best_end = length, start, day
+        previous = day
+    return {
+        "acceptedDays": len(counts),
+        "streak": {
+            "length": best_length,
+            "start": best_start.isoformat() if best_start else None,
+            "end": best_end.isoformat() if best_end else None,
+        },
+        "dailyAccepted": {day.isoformat(): counts[day] for day in sorted(counts)},
+    }
+
 profile = read("profile", f"user.info?handles={HANDLE}")[0]
 rating = read("rating", f"user.rating?handle={HANDLE}")
 submissions = read("submissions", f"user.status?handle={HANDLE}&from=1&count=10000")
 if len(submissions) == 10000:
     raise RuntimeError("Fetch all remaining submission pages before generating a full snapshot")
 accepted = [entry for entry in submissions if entry.get("verdict") == "OK"]
-counts = collections.Counter(date(entry["creationTimeSeconds"]) for entry in accepted)
-days = sorted(counts)
-best_length = length = 0
-previous = start = best_start = best_end = None
-for day in days:
-    if previous is not None and (day - previous).days == 1:
-        length += 1
-    else:
-        start, length = day, 1
-    if length > best_length:
-        best_length, best_start, best_end = length, start, day
-    previous = day
+calendars = {name: activity(accepted, ZoneInfo(name)) for name in ("Asia/Kolkata", "UTC")}
 unique = {(entry["problem"].get("contestId"), entry["problem"]["index"], entry["problem"]["name"]) for entry in accepted}
 snapshot = {
     "handle": HANDLE,
@@ -59,13 +74,13 @@ snapshot = {
     "peakRank": profile["maxRank"],
     "ratedContests": len(rating),
     "publicAcceptedProblems": len(unique),
-    "acceptedDays": len(days),
-    "streak": {"length": best_length, "start": best_start.isoformat(), "end": best_end.isoformat()},
-    "dailyAccepted": {day.isoformat(): counts[day] for day in days},
+    "calendars": calendars,
     "ratingHistory": [
         {"date": date(entry["ratingUpdateTimeSeconds"]).isoformat(), "rating": entry["newRating"]}
         for entry in rating
     ],
 }
 (ROOT / "assets" / "codeforces.json").write_text(json.dumps(snapshot, indent=2) + "\n")
-print(f"Public accepted problems: {len(unique)} | streak: {best_length} days | {len(rating)} rated contests")
+print(f"Public accepted problems: {len(unique)} | {len(rating)} rated contests")
+for name, calendar in calendars.items():
+    print(f'{name}: {calendar["streak"]["length"]} days')

@@ -29,7 +29,8 @@ muted = "#a3b0bf"
 accent = "#79d6b2"
 colors = ["#293542", "#285847", "#327c60", "#49a87d", "#82d9a8"]
 as_of = dt.date.fromisoformat(data["asOf"])
-counts = data["dailyAccepted"]
+india = data["calendars"]["Asia/Kolkata"]
+counts = india["dailyAccepted"]
 
 def level(value):
     if value == 0:
@@ -42,11 +43,9 @@ def level(value):
         return 3
     return 4
 
-draw.text((38, 26), "CODEFORCES  /  ACCEPTED SUBMISSIONS", font=font(20, True), fill=accent)
-draw.text((38, 61), f'{data["streak"]["length"]} consecutive days', font=font(40, True), fill=base)
-start_streak = dt.date.fromisoformat(data["streak"]["start"])
-end_streak = dt.date.fromisoformat(data["streak"]["end"])
-draw.text((40, 112), f"Longest UTC streak · {start_streak:%b} {start_streak.day}, {start_streak.year} – {end_streak:%b} {end_streak.day}, {end_streak.year}", font=font(19), fill=muted)
+draw.text((38, 26), "CODEFORCES  /  RABARI_9999", font=font(20, True), fill=accent)
+draw.text((38, 61), "Public practice calendar", font=font(40, True), fill=base)
+draw.text((40, 112), "Accepted submissions reported by the public API", font=font(19), fill=muted)
 left = 94
 step = 20
 for i, year in enumerate((as_of.year - 1, as_of.year)):
@@ -66,7 +65,7 @@ for i, year in enumerate((as_of.year - 1, as_of.year)):
         offset = (day-start).days
         x, y = left + (offset // 7) * step, top + (offset % 7) * step
         draw.rounded_rectangle((x, y, x+16, y+16), radius=3, fill=colors[level(counts.get(day.isoformat(), 0))])
-draw.text((38, 518), f"Source: public Codeforces API • snapshot {as_of.day} {as_of:%b %Y} • day boundaries UTC", font=font(14), fill=muted)
+draw.text((38, 518), f"Source: public Codeforces API • snapshot {as_of.day} {as_of:%b %Y} • India Standard Time", font=font(14), fill=muted)
 draw.text((883, 518), "Fewer", font=font(13), fill=muted)
 for i, c in enumerate(colors):
     draw.rounded_rectangle((925 + i*20, 519, 941+i*20, 535), radius=3, fill=c)

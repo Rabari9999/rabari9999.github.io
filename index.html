@@ -28,81 +28,51 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Computer science student &amp; open-source contributor</p>
-          <h1>Krish<br>Rabari<span class="name-dot">.</span></h1>
-          <h2>Systems &amp;<br class="mobile-break"> backend engineering</h2>
-          <p class="intro">I work on software close to the system: database execution, Linux checkpoint/restore, network protocols, and backend infrastructure. My projects explore performance, reliability and the details that make software predictable.</p>
+          <p class="eyebrow">Computer science · Open source</p>
+          <h1>Krish Rabari<span class="name-dot">.</span></h1>
+          <h2>Systems &amp; backend engineering</h2>
+          <p class="intro">I fix bugs in databases and Linux infrastructure, and build tools that make failures easier to reproduce and explain.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="https://www.linkedin.com/in/rabari-krish-226113325/">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="#open-source">Read my upstream work <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="https://www.linkedin.com/in/rabari-krish-226113325/">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <aside class="hero-aside" aria-label="Selected highlights">
-          <div class="aside-top"><span>Public work</span><span>DEC 2026</span></div>
-          <div class="highlight">
-            <strong>12</strong><div><h3>Merged upstream PRs</h3><p>6 independent open-source projects</p></div>
-          </div>
-          <div class="highlight">
-            <strong>98<span> days</span></strong><div><h3>Codeforces streak</h3><p>Consecutive days with accepted submissions</p></div>
-          </div>
-          <div class="highlight">
-            <strong>1,188</strong><div><h3>Public problems solved</h3><p>Distinct accepted Codeforces problems</p></div>
-          </div>
-          <div class="aside-bottom"><a href="#open-source">View upstream contributions ↘</a><span>Updated Dec 22</span></div>
+        <aside class="hero-aside" aria-labelledby="hero-work">
+          <h3 id="hero-work">Selected upstream fixes</h3>
+          <a class="hero-evidence" href="https://github.com/MariaDB/server/pull/6481"><span>MariaDB Server</span><strong>Keep GIS distance queries working after a NULL row</strong><small>PR #6481 ↗</small></a>
+          <a class="hero-evidence" href="https://github.com/checkpoint-restore/criu/pull/3553"><span>CRIU</span><strong>Close a leaked descriptor when a page server fails to start</strong><small>PR #3553 ↗</small></a>
+          <a class="hero-evidence" href="https://github.com/openkruise/agents/pull/1404"><span>OpenKruise Agents</span><strong>Stop retrying a sandbox recycle after it has ended</strong><small>PR #1404 ↗</small></a>
         </aside>
       </div>
-      <div class="container hero-footer"><span>Based in India</span><span>Open source · Infrastructure · Algorithms</span></div>
     </section>
 
     <section class="section container" id="work">
       <div class="section-heading">
-        <div><p class="eyebrow">Selected projects</p><h2>Engineering work</h2></div>
+        <h2>Selected projects</h2>
         <a class="text-link" href="https://github.com/Rabari9999?tab=repositories">All repositories <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="featured-project">
-        <div class="featured-copy">
-          <div class="project-kicker"><span class="tag">C++</span><span>Performance engineering</span></div>
-          <h3>Limit Order Book Engine</h3>
-          <p>Price-time priority matching for a limit order book. Constant-time cancellation using hash-indexed orders, a custom free-list allocator and memory-mapped market data ingestion.</p>
-          <div class="project-links"><a class="button secondary" href="https://github.com/Rabari9999/OrderBookEngine">Read source &amp; benchmark <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <figure class="order-book">
-          <figcaption><span>Order matching</span><span class="figure-label">Conceptual diagram</span></figcaption>
-          <div class="book-grid" aria-hidden="true">
-            <div class="book-head">Bids</div><div></div><div class="book-head align-right">Asks</div>
-            <span class="bid-value" style="--w:64%"></span><span class="book-price">99.97</span><span></span>
-            <span class="bid-value" style="--w:91%"></span><span class="book-price">99.98</span><span></span>
-            <span class="bid-value" style="--w:48%"></span><span class="book-price">99.99</span><span></span>
-            <span></span><span class="book-price spread">Spread</span><span></span>
-            <span></span><span class="book-price">100.01</span><span class="ask-value" style="--w:45%"></span>
-            <span></span><span class="book-price">100.02</span><span class="ask-value" style="--w:76%"></span>
-            <span></span><span class="book-price">100.03</span><span class="ask-value" style="--w:92%"></span>
-          </div>
-          <div class="metrics-line"><div><strong>O(1)</strong><span>Cancellation lookup</span></div><div><strong>FIFO</strong><span>Price-time matching</span></div></div>
-        </figure>
-      </div>
       <div class="projects-grid">
-        <article class="project-card">
-          <div class="project-kicker"><span class="tag">Java · Redis</span><span>Distributed systems</span></div>
-          <h3>Distributed Typeahead Engine</h3>
-          <p>Search autocomplete with a consistent hashing ring across Redis shards, cache-aside queries and batched writes to PostgreSQL. A React dashboard presents cache telemetry.</p>
-          <ul class="tech-tags"><li>Spring Boot</li><li>PostgreSQL</li><li>React</li><li>Docker</li></ul>
-          <a class="text-link" href="https://github.com/Rabari9999/distributed-typeahead-engine">View repository <span aria-hidden="true">↗</span></a>
+        <article class="project-card case-card">
+          <p class="project-kicker">C++20 · Bitcoin Core</p>
+          <h3>SatLab</h3>
+          <p>Inspect transactions and follow a payment through the mempool, replacement, confirmation, and block rollback.</p>
+          <div class="case-flow" aria-label="Original transaction, replacement, child transaction, then block"><span>Original</span><i>→</i><span>Replacement</span><i>→</i><span>Child</span><i>→</i><span>Block</span></div>
+          <p class="case-proof">The C++ CLI and browser independently decode signed fixtures. Bitcoin Core supplies the reference values and validates the regtest lifecycle.</p>
+          <div class="case-links"><a class="text-link" href="https://rabari9999.github.io/satlab/">Live workbench ↗</a><a href="https://github.com/Rabari9999/satlab#reproduce-on-bitcoin-core">Experiment ↗</a><a href="https://github.com/Rabari9999/satlab">Source ↗</a></div>
         </article>
-        <article class="project-card">
-          <div class="project-kicker"><span class="tag">Go · TCP</span><span>Protocol design</span></div>
-          <h3>BHTTP/1 Binary Protocol</h3>
-          <p>A binary request/response protocol over persistent TCP with a fixed 12-byte frame header, static header indexing, client and server tooling, and a conformance suite.</p>
-          <ul class="tech-tags"><li>Go</li><li>Python</li><li>Docker</li><li>TCP</li></ul>
-          <a class="text-link" href="https://github.com/Rabari9999/bhttp1-binary-protocol">View repository <span aria-hidden="true">↗</span></a>
+        <article class="project-card case-card">
+          <p class="project-kicker">Go · MariaDB</p>
+          <h3>TraceRelay</h3>
+          <p>Keep webhook events through receiver outages. Inspect each attempt, recover expired worker leases, and retry failed events.</p>
+          <div class="case-flow" aria-label="First attempt 503, second attempt 503, third attempt 204"><span>503</span><i>→</i><span>503</span><i>→</i><span>204</span></div>
+          <p class="case-proof">The Docker Compose test delivers through a real HTTP receiver and reads the same attempt history after restarting the app.</p>
+          <div class="case-links"><a class="text-link" href="https://rabari9999.github.io/tracerelay/">Browser simulation ↗</a><a href="https://github.com/Rabari9999/tracerelay#architecture">Architecture ↗</a><a href="https://github.com/Rabari9999/tracerelay">Source ↗</a></div>
         </article>
       </div>
-      <div class="upcoming">
-        <h3>Interactive projects</h3>
-        <div class="upcoming-grid">
-          <article><span class="status-dot" aria-hidden="true"></span><div><h4>SatLab</h4><p>C++ Bitcoin transaction diagnostics and reproducible Bitcoin Core regtest scenarios.</p><div class="demo-links"><a class="text-link" href="https://github.com/Rabari9999/satlab">Source</a><a class="text-link" href="https://rabari9999.github.io/satlab/">Transaction workbench</a></div></div></article>
-          <article><span class="status-dot" aria-hidden="true"></span><div><h4>TraceRelay</h4><p>Go and MariaDB webhook delivery with durable retries and attempt history. The browser demo simulates delivery failures.</p><div class="demo-links"><a class="text-link" href="https://github.com/Rabari9999/tracerelay">Source</a><a class="text-link" href="https://rabari9999.github.io/tracerelay/">Delivery demo</a></div></div></article>
-        </div>
+      <div class="supporting-work">
+        <a href="https://github.com/Rabari9999/OrderBookEngine"><strong>Limit Order Book</strong><span>C++ matching engine with price-time priority ↗</span></a>
+        <a href="https://github.com/Rabari9999/bhttp1-binary-protocol"><strong>BHTTP/1</strong><span>Framed binary protocol over persistent TCP ↗</span></a>
+        <a href="https://github.com/Rabari9999/distributed-typeahead-engine"><strong>Distributed Typeahead</strong><span>Redis sharding and batched PostgreSQL writes ↗</span></a>
       </div>
     </section>
 
@@ -128,25 +98,29 @@
 
     <section class="section container" id="programming">
       <div class="section-heading">
-        <div><p class="eyebrow">Competitive programming</p><h2>Practice over time</h2><p class="section-lede">A snapshot from actual public Codeforces submissions and rated contests.</p></div>
+        <div><p class="eyebrow">Competitive programming</p><h2>Practice over time</h2><p class="section-lede">Codeforces practice, contest history, and Kaggle notebooks.</p></div>
         <a class="text-link" href="https://codeforces.com/profile/Rabari_9999">Codeforces profile <span aria-hidden="true">↗</span></a>
       </div>
       <div class="stats-grid">
-        <div><strong>1,188</strong><span>Distinct accepted public problems</span></div>
+        <div><strong>1,396</strong><span>Problems solved</span></div>
+        <div><strong>146 days</strong><span>Longest streak</span></div>
         <div><strong>1,262</strong><span>Peak rating · Pupil</span></div>
-        <div><strong>98</strong><span>Consecutive accepted days</span></div>
         <div><strong>80</strong><span>Rated contests</span></div>
       </div>
+      <p class="section-note">Solved count and streak come from the <a class="text-link" href="assets/codeforces-profile-snapshot.png">Codeforces profile’s All activity view</a>. Rating and contest count come from the public API snapshot on December 22, 2026.</p>
+      <details class="profile-snapshot">
+        <summary>View the Codeforces profile screenshot</summary>
+        <a href="assets/codeforces-profile-snapshot.png"><img src="assets/codeforces-profile-snapshot.png" width="2940" height="1912" loading="lazy" alt="Codeforces All activity view for Rabari_9999 showing 1,396 problems solved and a maximum streak of 146 days."></a>
+      </details>
       <div class="activity-panel">
-        <div class="activity-head"><div><h3>Accepted submissions</h3><p>Oct 9, 2025 – Jan 14, 2026 · longest streak of 98 days</p></div><div class="year-selector" hidden aria-label="Choose activity year"><button data-year="2025" aria-pressed="false">2025</button><button data-year="2026" aria-pressed="true">2026</button></div></div>
-        <div class="calendar-scroll" id="calendar-container"><div id="calendar" class="calendar" role="group" aria-label="Codeforces accepted submissions activity calendar; use arrow keys to navigate days"></div></div>
+        <div class="activity-head"><div><h3>Public submissions</h3><p>Accepted submissions visible in the public API. Days use India Standard Time.</p></div><div class="year-selector" hidden aria-label="Choose activity year"><button data-year="2025" aria-pressed="false">2025</button><button data-year="2026" aria-pressed="true">2026</button></div></div>
+        <div class="calendar-scroll"><div id="calendar" class="calendar" role="group" aria-label="Public Codeforces accepted submissions. Use arrow keys to navigate days."></div></div>
         <div class="calendar-footer"><p id="activity-detail" class="activity-detail" aria-live="polite">Hover or select a day to inspect its accepted submissions.</p><div class="legend"><span>Fewer</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More</span></div></div>
-        <noscript><p class="section-note">The interactive calendar requires JavaScript. The verified statistics above remain available.</p></noscript>
+        <noscript><p class="section-note">Enable JavaScript to explore the calendar.</p></noscript>
       </div>
       <div class="rating-panel">
-        <div><h3>Rated contest history</h3><p>Actual rating after each contest. Peak 1,262 · Pupil.</p></div>
+        <div><h3>Rated contest history</h3><p>Rating after each contest.</p></div>
         <div class="rating-canvas"><canvas id="rating-chart" role="img" aria-label="Line chart of public Codeforces contest ratings through December 2026"></canvas></div>
-        <p class="section-note">Codeforces API snapshot, December 21, 2026. Day boundaries use UTC. Counts cover problems and submissions returned by the public API; private contest activity may be absent.</p>
       </div>
       <div class="achievement-grid">
         <article class="achievement"><span class="eyebrow">Kaggle</span><h3>Notebooks Expert</h3><div class="medals"><span class="silver">1 silver</span><span class="bronze">6 bronze</span></div><p>Public notebook contributions in machine learning and data science.</p><a href="https://www.kaggle.com/rabari9999">Visit Kaggle profile ↗</a></article>

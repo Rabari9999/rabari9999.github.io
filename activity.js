@@ -56,7 +56,7 @@ function renderCalendar(snapshot, year) {
   for (let time = first, index = 0; time <= last; time += dayMs, index += 1) {
     const date = new Date(time);
     const iso = date.toISOString().slice(0, 10);
-    const accepted = snapshot.dailyAccepted[iso] || 0;
+    const accepted = snapshot.calendars["Asia/Kolkata"].dailyAccepted[iso] || 0;
     const dayOffset = index + offset;
     const row = dayOffset % 7;
     const week = Math.floor(dayOffset / 7);
