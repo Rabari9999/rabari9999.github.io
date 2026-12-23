@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="How TraceRelay delivers signed webhooks through receiver outages using a persistent MariaDB queue, leased Go workers, and recorded delivery attempts.">
+  <link rel="canonical" href="https://rabari9999.github.io/work/tracerelay/">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <title>TraceRelay · Engineering case study | Krish Rabari</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container study-nav">
+      <a class="brand" href="../../">Krish Rabari</a>
+      <a href="../../#work">← Selected projects</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="hero study-hero">
+      <div class="container study-hero-grid">
+        <div>
+          <p class="eyebrow">TraceRelay · Go and MariaDB</p>
+          <h1>Deliver a webhook through a receiver outage.</h1>
+          <p class="intro">Store the event before acknowledging receipt, retry delivery in the background, and keep the attempt history available after the service restarts.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://rabari9999.github.io/tracerelay/">Open browser simulation ↗</a>
+            <a class="button secondary" href="https://github.com/Rabari9999/tracerelay/tree/v0.1.0">Source at v0.1.0 ↗</a>
+          </div>
+        </div>
+        <dl class="study-facts">
+          <div><dt>Test receiver</dt><dd>503 → 503 → 204</dd></div>
+          <div><dt>Worker recovery</dt><dd>Expiring claims</dd></div>
+          <div><dt>Verified restart</dt><dd>Same history after restart</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="container study-layout">
+      <article class="study-body" aria-label="TraceRelay case study">
+        <section>
+          <h2>What happens when delivery fails</h2>
+          <ol class="study-steps">
+            <li><strong>Persist the receipt.</strong> The ingest API verifies the signature and stores the event before it returns a success response. Repeating the same source and event ID with identical content returns the stored receipt.</li>
+            <li><strong>Claim work atomically.</strong> A worker claims an eligible row with <code>FOR UPDATE SKIP LOCKED</code> and records its attempt. A lease lets another worker take over after a crash.</li>
+            <li><strong>Record the outcome.</strong> A retryable failure schedules another attempt using backoff and a bounded <code>Retry-After</code>. The store rejects completion from a worker whose attempt has been superseded.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>What the test verifies</h2>
+          <table class="study-table">
+            <caption>Real HTTP responses in the Compose smoke test</caption>
+            <thead><tr><th scope="col">Attempt</th><th scope="col">Response</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">First</th><td>503</td><td>Retry scheduled</td></tr>
+              <tr><th scope="row">Second</th><td>503</td><td>Retry scheduled</td></tr>
+              <tr><th scope="row">Third</th><td>204</td><td>Delivered</td></tr>
+            </tbody>
+          </table>
+          <p>The test restarts the Go app and compares the stored event and all three attempts before and after. It also checks that the demo proxy excludes operator and write requests.</p>
+        </section>
+        <section>
+          <h2>Delivery guarantee and demo scope</h2>
+          <p>If a receiver processes an event but the response is lost, another attempt can deliver a duplicate. TraceRelay includes a stable event ID for receiver-side deduplication and stops when the retry budget expires.</p>
+          <p>The public browser demo simulates delivery. The real Go worker, HTTP receiver, and MariaDB queue run in the Docker Compose stack.</p>
+          <p>Open an event in either dashboard and download its attempt history. The JSON records its source environment and leaves out the payload and raw errors.</p>
+        </section>
+      </article>
+      <aside class="study-evidence" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">Inspect the evidence</h2>
+        <a href="https://github.com/Rabari9999/tracerelay/blob/v0.1.0/scripts/smoke-compose.sh"><strong>Compose smoke test ↗</strong><span>Real receiver, restart, and history comparison</span></a>
+        <a href="https://github.com/Rabari9999/tracerelay/blob/v0.1.0/internal/relay/store.go"><strong>Queue implementation ↗</strong><span>Receipt deduplication, worker leases, and attempt recording</span></a>
+        <a href="https://github.com/Rabari9999/tracerelay/actions/runs/51063263574"><strong>CI verification ↗</strong><span>MariaDB integration tests, Go race detector, and Compose check</span></a>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container study-nav"><a href="../../#work">← Selected projects</a><a href="../satlab/">Next project · SatLab →</a></div></footer>
+</body>
+</html>

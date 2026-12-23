@@ -1,0 +1,32 @@
+.study-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 18px; font-size: .9rem; }
+.study-hero-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); align-items: center; gap: clamp(24px, 6vw, 75px); padding-block: clamp(34px, 6vw, 80px); }
+.study-hero h1 { font-size: clamp(2.5rem, 6vw, 4.65rem); line-height: 1.04; }
+.study-hero .intro { margin-bottom: 0; }
+.study-facts { margin: 0; padding: 8px 22px; border: 1px solid var(--hero-line); border-radius: 10px; background: var(--hero-panel); }
+.study-facts div { padding-block: 12px; }
+.study-facts div + div { border-top: 1px solid var(--hero-line); }
+.study-facts dt { color: var(--mint); font-size: .77rem; }
+.study-facts dd { margin: 3px 0 0; font-weight: 640; }
+.study-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); align-items: start; gap: clamp(24px, 6vw, 75px); padding-block: clamp(32px, 6vw, 72px); }
+.study-body > section + section { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 30px; }
+.study-body h2 { margin-bottom: 13px; font-size: clamp(1.45rem, 3vw, 2.1rem); }
+.study-body p:last-child { margin-bottom: 0; }
+.study-steps { padding-left: 1.5rem; margin: 0; }
+.study-steps li { padding-left: 5px; }
+.study-steps li + li { margin-top: 9px; }
+.study-steps li::marker { color: var(--green); font-weight: 700; }
+.study-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.study-table caption { text-align: left; color: var(--muted); padding-bottom: 8px; }
+.study-table th, .study-table td { border-bottom: 1px solid var(--line); padding: 9px; text-align: left; }
+.study-table thead { background: #eaf0eb; }
+.study-table tbody { background: var(--paper); }
+.study-table th[scope="row"] { font-weight: 600; }
+.study-evidence { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.study-evidence h2 { margin-bottom: 10px; font-size: 1.4rem; }
+.study-evidence a { display: grid; gap: 3px; border-top: 1px solid var(--line); padding-block: 11px; color: var(--green); font-size: .88rem; }
+.study-evidence a:last-child { padding-bottom: 0; }
+.study-evidence a:hover strong { text-decoration: underline; }
+.study-evidence span { color: var(--muted); font-size: .8rem; line-height: 1.45; }
+@media (max-width: 760px) {
+  .study-hero-grid, .study-layout { grid-template-columns: minmax(0, 1fr); }
+}

@@ -20,7 +20,7 @@ Publish the contents of this repository through GitHub Pages at the root of the 
 - The Codeforces solved count and longest streak are transcribed from the [profile's All activity view](assets/codeforces-profile-snapshot.png). The [public API snapshot](assets/codeforces.json) supplies rating history and the public submission calendar. The calendar uses India Standard Time. The snapshot includes separate public-only calendars and streak calculations for Asia/Kolkata and UTC.
 - Kaggle Notebooks Expert and notebook medals were corroborated against [the public Kaggle profile](https://www.kaggle.com/rabari9999).
 - Education and project selection are drawn from the latest resume; source repository documentation supplies implementation details. No grades or private contact information are published.
-- SatLab links to its transaction workbench and Bitcoin Core regtest toolkit. TraceRelay links to its simulated delivery demo and self-hosted Go/MariaDB service.
+- [SatLab](work/satlab/) and [TraceRelay](work/tracerelay/) have case studies with recorded outcomes, scope, and links pinned to their released implementations and CI checks.
 
 Update the Codeforces snapshot from public APIs:
 

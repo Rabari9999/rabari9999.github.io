@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="How SatLab cross-checks Bitcoin transaction decoding and exercises replacement and rollback on a private Bitcoin Core regtest chain.">
+  <link rel="canonical" href="https://rabari9999.github.io/work/satlab/">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <title>SatLab · Engineering case study | Krish Rabari</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container study-nav">
+      <a class="brand" href="../../">Krish Rabari</a>
+      <a href="../../#work">← Selected projects</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="hero study-hero">
+      <div class="container study-hero-grid">
+        <div>
+          <p class="eyebrow">SatLab · C++20 and Bitcoin Core</p>
+          <h1>Follow a Bitcoin payment through a rollback.</h1>
+          <p class="intro">Inspect the original transaction bytes, follow a higher-fee replacement into a block, and see where both surviving transactions go when that block is invalidated.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://rabari9999.github.io/satlab/">Open workbench ↗</a>
+            <a class="button secondary" href="https://github.com/Rabari9999/satlab/tree/v0.1.0">Source at v0.1.0 ↗</a>
+          </div>
+        </div>
+        <dl class="study-facts">
+          <div><dt>Reference node</dt><dd>Bitcoin Core 29.0</dd></div>
+          <div><dt>Recorded run</dt><dd>18 checks passed</dd></div>
+          <div><dt>Recorded fixtures</dt><dd>3 signed transactions</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="container study-layout">
+      <article class="study-body" aria-label="SatLab case study">
+        <section>
+          <h2>What the experiment answers</h2>
+          <p>A decoder can describe a serialized transaction. To see whether Bitcoin Core accepts it into the mempool and how a later block changes its state, SatLab runs the same transactions through an isolated regtest node.</p>
+          <ol class="study-steps">
+            <li><strong>Fund and sign.</strong> The C++ tool builds an unsigned PSBT. Core decodes it, checks the fee, and signs and finalizes it with a temporary regtest wallet.</li>
+            <li><strong>Replace and spend.</strong> A higher-fee transaction spends the original input. A child transaction then spends the replacement's unconfirmed change.</li>
+            <li><strong>Mine, invalidate, reconsider.</strong> Block 102 contains the replacement before its child. Invalidating the block returns both to the mempool. Reconsidering it restores the confirmations.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Results from the recorded run</h2>
+          <table class="study-table">
+            <caption>Signed fixtures produced on regtest</caption>
+            <thead><tr><th scope="col">Transaction</th><th scope="col">Fee</th><th scope="col">Size</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Original</th><td>710 sats</td><td>141 vB</td></tr>
+              <tr><th scope="row">Replacement</th><td>2,840 sats</td><td>141 vB</td></tr>
+              <tr><th scope="row">Child</th><td>4,260 sats</td><td>141 vB</td></tr>
+            </tbody>
+          </table>
+          <p>CI creates fresh fixtures. It checks the CLI against Core for transaction hashes, weight, size, outpoints, and outputs, then checks the independent browser decoder against the same data.</p>
+        </section>
+        <section>
+          <h2>Try it</h2>
+          <p>Open <strong>Regtest results</strong> in the workbench and inspect the replacement. The inspector runs on the transaction bytes in your browser. The harness runs the signing and chain operations on a private chain with test coins.</p>
+          <p>For your own fixture, open a local hex or PSBT file and download its decoded JSON to compare with the command-line output.</p>
+        </section>
+      </article>
+      <aside class="study-evidence" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">Inspect the evidence</h2>
+        <a href="https://github.com/Rabari9999/satlab/releases/download/v0.1.0/regtest.json"><strong>Recorded JSON ↗</strong><span>Signed bytes, fees, transaction IDs, and check results</span></a>
+        <a href="https://github.com/Rabari9999/satlab/blob/v0.1.0/scripts/regtest.py"><strong>Regtest harness ↗</strong><span>Node setup, mempool assertions, and block rollback</span></a>
+        <a href="https://github.com/Rabari9999/satlab/actions/runs/51062482069"><strong>CI verification ↗</strong><span>Native checks, fresh regtest run, browser parity, and fuzzing</span></a>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container study-nav"><a href="../../#work">← Selected projects</a><a href="../tracerelay/">Next project · TraceRelay →</a></div></footer>
+</body>
+</html>
